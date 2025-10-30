@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+typedef struct {
+    char nome[30];
+    int poder;
+} Carta;
+
+int main() {
+    srand(time(NULL));
+
+    Carta baralho[] = {
+        {"Yuji Itadori", 85},
+        {"Megumi Fushiguro", 78},
+        {"Satoru Gojo", 99},
+        {"Ryomen Sukuna", 100},
+        {"Nobara Kugisaki", 70},
+        {"Maki Zenin", 88}
+    };
+    int total = 6;
+
+    int jogador = rand() % total;
+    int computador;
+
+    do {
+        computador = rand() % total;
+    } while (computador == jogador);
+
+    printf("Sua carta:\n");
+    printf("Nome: %s\n", baralho[jogador].nome);
+    printf("Poder: %d\n\n", baralho[jogador].poder);
+
+    printf("Carta do computador:\n");
+    printf("Nome: %s\n", baralho[computador].nome);
+    printf("Poder: %d\n\n", baralho[computador].poder);
+
+    if (baralho[jogador].poder > baralho[computador].poder) {
+        printf("Voce venceu.\n");
+    } else if (baralho[jogador].poder < baralho[computador].poder) {
+        printf("O computador venceu.\n");
+    } else {
+        printf("Empate.\n");
+    }
+
+    return 0;
+}
